@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的簡單待辦事項清單</title>
+</head>
+<body>
+    <h1>🌟 我的待辦事項清單</h1>
+
+    <form action="{{ url_for('add_todo') }}" method="post">
+        <input type="text" name="task" placeholder="輸入新的待辦事項..." required>
+        <button type="submit">新增</button>
+    </form>
+
+    <hr>
+
+    <h2>待辦事項：</h2>
+    {% if todos %}
+        <ul>
+            {% for todo in todos %}
+                <li>{{ todo.id }}. {{ todo.task }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>目前沒有任何待辦事項。</p>
+    {% endif %}
+
+</body>
+</html>
